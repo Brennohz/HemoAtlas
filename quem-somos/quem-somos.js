@@ -3,42 +3,39 @@ const e = React.createElement;
 const DADOS_EQUIPE = [
   {
     nome: "Brenno Oliveira Souza",
-    iniciais: "BO",
+    iniciais: "BS",
     ra: "2026108788",
     curso: "Ciência da Computação — 2º semestre",
-    corIdentidade: "#B91C3C",
+    corIdentidade: "#2eb91cb0",
     fundoIdentidade: "#FFF1F2",
     bordaIdentidade: "#FECDD3",
-    rotuloCor: "Vermelho Hemo",
     papel: "Arquitetura & Mapa Interativo",
-    bio: "Estruturação do repositório, documentação técnica e integração do mapa em perspectiva com dados públicos.",
-    focoExtra: "Foco: MapLibre GL JS, GeoJSON e organização de dados"
+    bio: "Trabalha no front-end e no back-end do projeto, estruturando funcionalidades, integração de informações e estabilidade da plataforma HemoAtlas.",
+    highlights: ["Arquitetura e código", "Integração back-end", "Interface do usuário"]
   },
   {
     nome: "Murillo Manoel Silva Mendes",
     iniciais: "MM",
     ra: "2026104915",
     curso: "Ciência da Computação — 2º semestre",
-    corIdentidade: "#0F766E",
+    corIdentidade: "#0fada0",
     fundoIdentidade: "#E6F4F1",
     bordaIdentidade: "#CCFBF1",
-    rotuloCor: "Verde-Petróleo",
     papel: "Filtros, Busca & Estoques",
-    bio: "Lógica de consulta por estado, cidade, rede e tipo sanguíneo com transparência de fontes e datas.",
-    focoExtra: "Foco: Regras de estoque, filtros e dados oficiais"
+    bio: "Atua no desenvolvimento front-end e back-end do HemoAtlas, construindo telas responsivas, interações fluidas e a estrutura técnica que mantém a aplicação funcionando.",
+   highlights: ["Interface web (Front-end)", "Lógica e dados (Back-end)", "Experiência interativa"]
   },
   {
     nome: "Rayssa Morais de Aquino",
-    iniciais: "RA",
+    iniciais: "RM",
     ra: "2026112326",
-    curso: "Ciência da Computação — 2º semestre",
-    corIdentidade: "#C2410C",
+    curso: "Ciência da Computação – 2º semestre",
+    corIdentidade: "#e72b05",
     fundoIdentidade: "#FFF7ED",
     bordaIdentidade: "#FED7AA",
-    rotuloCor: "Âmbar Quente",
-    papel: "Identidade Visual & Interface",
-    bio: "Cuidado com a consistência visual, acessibilidade dos indicadores e experiência do usuário nas telas.",
-    focoExtra: "Foco: UI/UX, acessibilidade e identidade do HemoAtlas"
+    papel: "LGPD & Cibersegurança",
+    bio: "Faz parte da proteção de dados, privacidade e cibersegurança do HemoAtlas, apoiando boas práticas de segurança digital e conformidade com a LGPD.",
+    highlights: ["LGPD", "Cibersegurança", "Proteção de dados"]
   },
   {
     nome: "Ahmad Fayaz Kohistani",
@@ -48,10 +45,9 @@ const DADOS_EQUIPE = [
     corIdentidade: "#1D4ED8",
     fundoIdentidade: "#EFF6FF",
     bordaIdentidade: "#BFDBFE",
-    rotuloCor: "Azul Royal",
-    papel: "Área do Doador & Lembretes",
-    bio: "Desenvolvimento da jornada do doador com histórico local, preferências e avisos de retorno.",
-    focoExtra: "Foco: Armazenamento local no navegador e lembretes"
+    papel: "Interação & Visão do Cliente",
+bio: "Cuida da interação com o público e traz a visão dos clientes ao HemoAtlas, usando vários idiomas para aproximar pessoas e melhorar a experiência.",
+focoExtra: "Foco: visão do cliente e comunicação multilíngue"
   }
 ];
 
