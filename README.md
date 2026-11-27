@@ -115,8 +115,6 @@ O protótipo roda no navegador e o **fluxo principal é navegável de ponta a po
 | Área do doador prevista | Login, perfil, histórico e lembrete de retorno funcionando, com dados apenas no navegador e senha guardada como hash (LGPD) |
 | — | Cuidado com a confiabilidade: cada estoque mostra fonte e data; dado da rede não é atribuído a cada posto; cadastros do CNES sem confirmação de coleta exibem aviso |
 
-**Retorno do Professor Mentor:** _[preencher: o que o mentor apontou no Checkpoint 1 e o que foi ajustado no protótipo por causa disso]_
-
 **Limitações conhecidas** (próximos passos): os estoques são um retrato estático de 16/11/2026 e não se atualizam sozinhos; o CNES não informa horários de coleta; apenas duas redes têm estoque por tipo sanguíneo publicado em formato legível.
 
 <a id="como-executar"></a>
