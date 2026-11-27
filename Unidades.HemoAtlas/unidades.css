@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/*Cores*/
+:root {
+    --ha-vermelho: #B91C3C;
+    --ha-azul: #12343B;
+    --ha-verde: #0F766E;
+    --ha-rosa-claro: #FFF1F2;
+    --ha-verde-claro: #E6F4F1;
+    --ha-fundo: #F8FAFC;
+    --ha-branco: #FFFFFF;
+    --ha-texto: #1E293B;
+    --ha-texto-secundario: #64748B;
+    --ha-borda: #E2E8F0;
+}
+.ha-unidades {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 45px 30px;
+    font-family: 'Inter', sans-serif;
+    color: var(--ha-texto);
+    box-sizing: border-box;
+}
+.ha-unidades *,
+.ha-unidades *::before,
+.ha-unidades *::after {
+    box-sizing: border-box;
+}
+.ha-unidades h1,
+.ha-unidades h2 {
+    font-family: 'Manrope', sans-serif;
+    color: var(--ha-azul);
+}
+/*Introdução*/
+.ha-introducao {
+    margin-bottom: 35px;
+}
+.ha-etiqueta {
+    display: inline-block;
+    color: var(--ha-vermelho);
+    background: var(--ha-rosa-claro);
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.ha-introducao h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin: 18px 0 10px;
+}
+.ha-introducao p {
+    color: var(--ha-texto-secundario);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 600px;
+}
+/*Pesquisa*/
+.ha-pesquisa {
+    background: var(--ha-branco);
+    border: 1px solid var(--ha-borda);
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(18, 52, 59, 0.04);
+}
+.ha-pesquisa h2 {
+    font-size: 18px;
+    margin: 0 0 18px;
+}
+.ha-formulario {
+    display: flex;
+    gap: 12px;
+}
+.ha-formulario input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--ha-borda);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+.ha-formulario input:focus {
+    border-color: var(--ha-verde);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.10);
+}
+.ha-formulario button {
+    background: var(--ha-vermelho);
+    color: var(--ha-branco);
+    border: none;
+    border-radius: 8px;
+    padding: 14px 24px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.ha-formulario button:hover {
+    background: #991B32;
+    transform: translateY(-1px);
+}
+/*Filtros*/
+.ha-filtros {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.ha-filtros h2 {
+    font-size: 18px;
+    margin: 0;
+}
+.ha-filtros select {
+    padding: 11px 15px;
+    border: 1px solid var(--ha-borda);
+    border-radius: 8px;
+    background: var(--ha-branco);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--ha-texto);
+    cursor: pointer;
+    outline: none;
+}
+/*Resultados*/
+.ha-resultados {
+    width: 100%;
+}
+.ha-titulo-resultados {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    gap: 12px;
+}
+.ha-titulo-resultados h2 {
+    font-size: 21px;
+    margin: 0;
+}
+.ha-titulo-resultados span {
+    color: var(--ha-texto-secundario);
+    font-size: 13px;
+}
+/*Mapa*/
+.ha-mapa {
+    width: 100%;
+    min-height: 350px;
+    background: var(--ha-verde-claro);
+    border: 1px solid #C7E6DE;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+.ha-mapa p {
+    color: var(--ha-verde);
+    font-size: 14px;
+    font-weight: 600;
+}
+/*Lista*/
+.ha-lista-unidades {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+@media (max-width: 700px) {
+    .ha-unidades {
+        padding: 30px 18px;
+    }
+    .ha-introducao h1 {
+        font-size: 28px;
+    }
+    .ha-formulario {
+        flex-direction: column;
+    }
+    .ha-formulario button {
+        width: 100%;
+    }
+    .ha-filtros {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .ha-filtros select {
+        width: 100%;
+    }
+    .ha-titulo-resultados {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .ha-mapa {
+        min-height: 260px;
+    }
+    .ha-lista-unidades {
+        grid-template-columns: 1fr;
+    }
+}
+/* CARTÕES DAS UNIDADES*/
+.ha-cartao-unidade {
+    background: var(--ha-branco);
+    border: 1px solid var(--ha-borda);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(18, 52, 59, 0.04);
+    transition: 0.2s;
+}
+.ha-cartao-unidade:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(18, 52, 59, 0.09);
+}
+.ha-cartao-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+.ha-cartao-topo h3 {
+    font-family: 'Manrope', sans-serif;
+    color: var(--ha-azul);
+    font-size: 17px;
+    margin: 0;
+}
+.ha-status {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+.ha-status.adequado {
+    background: #DCFCE7;
+    color: #166534;
+}
+.ha-status.atenção {
+    background: #FEF3C7;
+    color: #92400E;
+}
+.ha-status.crítico {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+.ha-endereco {
+    color: var(--ha-texto);
+    font-size: 13px;
+    margin-top: 18px;
+}
+.ha-localizacao {
+    color: var(--ha-texto-secundario);
+    font-size: 13px;
+}
+.ha-informacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 18px 0;
+    font-size: 12px;
+    color: var(--ha-texto-secundario);
+}
+.ha-botao-localizacao {
+    width: 100%;
+    background: var(--ha-verde-claro);
+    color: var(--ha-verde);
+    border: none;
+    border-radius: 7px;
+    padding: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.ha-botao-localizacao:hover {
+    background: #C7E6DE;
+}
+.ha-sem-resultados {
+    color: var(--ha-texto-secundario);
+    padding: 20px;
+}
