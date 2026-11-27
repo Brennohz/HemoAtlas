@@ -1,0 +1,44 @@
+{
+  "consultadoEm": "2026-11-16",
+  "observacao": "Retrato estático das publicações oficiais consultadas. A situação pode mudar depois da data indicada.",
+  "redes": [
+    {
+      "id": "pro-sangue",
+      "nome": "Fundação Pró-Sangue",
+      "uf": "SP",
+      "escopo": "rede",
+      "fonte": "https://prosangue.sp.gov.br/reqestoque/posicao_estoque.php",
+      "atualizadoEm": "2026-11-16T17:33:13-03:00",
+      "tipos": {
+        "A-": "critico",
+        "A+": "estavel",
+        "AB-": "critico",
+        "AB+": "estavel",
+        "B-": "critico",
+        "B+": "estavel",
+        "O-": "critico",
+        "O+": "critico"
+      },
+      "pontoMapaId": "2088789"
+    },
+    {
+      "id": "hemoba",
+      "nome": "Hemoba",
+      "uf": "BA",
+      "escopo": "rede",
+      "fonte": "https://www.ba.gov.br/hemoba/",
+      "atualizadoEm": "2026-11-13T14:48:00-03:00",
+      "tipos": {
+        "A-": "estavel",
+        "A+": "estavel",
+        "AB-": "estavel",
+        "AB+": "estavel",
+        "B-": "estavel",
+        "B+": "critico",
+        "O-": "critico",
+        "O+": "estavel"
+      },
+      "pontoMapaId": "0006149"
+    }
+  ]
+}
