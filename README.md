@@ -8,12 +8,17 @@ Plataforma web para encontrar locais de doação de sangue, consultar horários 
 
 ## Sumário
 
-- [Documentação de planejamento](docs/README.md)
 - [Sobre o projeto](#sobre-o-projeto)
 - [Problema](#problema)
 - [Público-alvo](#publico)
 - [Solução](#solucao)
 - [Funcionalidades](#funcionalidades)
+- [Checkpoint 2 — protótipo funcional](#checkpoint-2)
+- [Evolução desde o Checkpoint 1](#evolucao)
+- [Como executar](#como-executar)
+- [Estrutura do projeto](#estrutura)
+- [Prints do protótipo](#prints)
+- [Vídeo de demonstração](#video)
 - [Fontes de dados](#fontes)
 - [Tecnologias e ferramentas](#tecnologias)
 - [Identidade visual](#identidade)
@@ -64,6 +69,157 @@ Os locais também podem ser consultados em uma lista, com filtros por estado, ci
 | Histórico de doações | Registro e consulta das doações |
 | Lembretes | Avisos de retorno |
 
+<a id="checkpoint-2"></a>
+## Checkpoint 2 — protótipo funcional
+
+O protótipo roda no navegador e o **fluxo principal é navegável de ponta a ponta**, com dados reais e públicos (CNES/DATASUS, IBGE, Fundação Pró-Sangue e Hemoba) organizados em arquivos JSON e GeoJSON.
+
+**Fluxo principal**
+
+1. **Início** — a pessoa digita a cidade ou o estado (ex.: “Salvador, BA”) e clica em **Buscar unidades**.
+2. **Unidades** — a lista mostra os resultados e pode ser refinada por estado, cidade, rede, tipo sanguíneo em falta e “só coleta confirmada”. Os filtros ficam na URL, então a busca pode ser compartilhada.
+3. **Detalhe da unidade** — endereço, contato, instituição responsável, situação de estoque divulgada (ou “estoque não informado”), fonte e data de atualização. Daqui é possível abrir o site oficial, traçar a rota, ver a unidade no mapa ou registrar uma doação.
+4. **Mapa** — mapa do Brasil sempre inclinado (perspectiva 3D fixa) com os 27 estados (malha do IBGE). Tem uma barra lateral com busca, filtros e a lista das unidades visíveis; ao clicar em um estado o mapa aproxima com animação, e passar o mouse mostra quantos locais há no estado. O botão **Perto de mim** usa a localização do navegador para ordenar as unidades pela distância. Os marcadores abrem um resumo com **Ver detalhes** e **Como chegar**. As redes que publicam estoque aparecem como um **pingo branco de ponta-cabeça** (como um alfinete) que fica por cima dos outros pontos; ao clicar nele, o resumo mostra o estoque da rede com os mesmos pingos animados do painel. Abaixo do mapa, o **painel de estoques** é animado: cada tipo sanguíneo é um pingo que enche até o nível do estoque, os totais (crítico, baixo, estável) contam até o valor, os tipos “mais procurados agora” aparecem em destaque e cada rede tem uma barra com a proporção de níveis.
+5. **Entrar / Criar conta** — a Área do doador só abre depois do login. O botão **Entrar** fica na barra de navegação; depois de entrar, aparece o menu com o nome da pessoa, o link da Área do doador e a opção **Sair**.
+6. **Área do doador** — perfil (tipo sanguíneo, sexo, cidade preferida), histórico de doações e **lembrete de retorno** calculado pelo intervalo mínimo do Ministério da Saúde (60 dias para homens e 90 para mulheres, com limite de 4 e 3 doações em 12 meses). Também avisa se o tipo sanguíneo da pessoa está em falta nas redes que publicam estoque.
+7. **Início com lembrete** — ao voltar à página inicial, o lembrete de retorno aparece no topo.
+
+**Sobre o login:** como o projeto não tem back-end (decisão registrada em [Tecnologias](#tecnologias)), as contas ficam no `localStorage` do navegador. A senha nunca é salva em texto: guardamos só o hash SHA-256 com um “sal” aleatório (Web Crypto API). Cada conta tem seu próprio perfil e histórico, e a pessoa pode apagar os dados ou excluir a conta. Em uma versão com servidor, essa parte seria trocada por autenticação no back-end.
+
+**O que está implementado de cada funcionalidade**
+
+| Funcionalidade | Situação no protótipo |
+|---|---|
+| Mapa interativo | Pronto — MapLibre GL JS com malha estadual do IBGE, visão sempre inclinada, agrupamento de marcadores, pingo branco para redes com estoque, lista lateral e busca “Perto de mim” |
+| Navegação por estado | Pronto — aproximação animada e botão “Voltar ao Brasil”; também abre direto por `mapa.html?uf=BA` |
+| Redes e unidades | Pronto — 746 cadastros CNES, agrupados por rede quando identificada |
+| Busca e filtros | Pronto — por texto, estado, cidade, rede e tipo sanguíneo, no mapa e na lista |
+| Informações da unidade | Pronto — endereço, telefone, CNES e fonte; o horário aparece como “não informado” porque o CNES não publica horários de coleta |
+| Situação dos estoques | Pronto para as redes que publicam (Pró-Sangue e Hemoba); as demais mostram “estoque não informado” |
+| Painel geral | Pronto — painel de estoques animado no mapa (pingos com nível, contadores, “mais procurados agora”) e “Onde faz falta agora” na página inicial. As animações são desligadas quando o sistema pede menos movimento |
+| Login | Pronto — criar conta, entrar e sair; Área do doador protegida |
+| Perfil do doador | Pronto — salvo no navegador, separado por conta |
+| Histórico de doações | Pronto — registrar, listar e remover |
+| Lembretes | Pronto — exibidos na área do doador e na página inicial |
+
+<a id="evolucao"></a>
+## Evolução desde o Checkpoint 1
+
+| Checkpoint 1 (proposta) | Checkpoint 2 (protótipo) |
+|---|---|
+| Ideia, problema, público e identidade visual definidos | Identidade visual aplicada em todas as telas (paleta, Manrope e Inter, logo) |
+| Telas planejadas no Figma (Início, Mapa, Unidades, Quem somos e Detalhe) | As cinco telas implementadas em HTML, CSS e React, mais a Área do doador |
+| Fontes de dados listadas | Dados reais baixados e tratados: 746 unidades do CNES, malha dos 27 estados do IBGE e estoques da Pró-Sangue e da Hemoba ([detalhes](#dados)) |
+| Mapa previsto | Mapa em perspectiva funcionando (sempre inclinado), com seleção de estado, marcadores, popups e painel de estoques animado |
+| Área do doador prevista | Login, perfil, histórico e lembrete de retorno funcionando, com dados apenas no navegador e senha guardada como hash (LGPD) |
+| — | Cuidado com a confiabilidade: cada estoque mostra fonte e data; dado da rede não é atribuído a cada posto; cadastros do CNES sem confirmação de coleta exibem aviso |
+
+**Limitações conhecidas** (próximos passos): os estoques são um retrato estático de 16/11/2026 e não se atualizam sozinhos; o CNES não informa horários de coleta; apenas duas redes têm estoque por tipo sanguíneo publicado em formato legível.
+
+<a id="como-executar"></a>
+## Como executar
+
+O site é estático (HTML, CSS e JavaScript) e não precisa de instalação de pacotes nem de banco de dados. Só é necessário abrir a pasta `Projeto` por um **servidor local**, porque o navegador bloqueia a leitura dos arquivos JSON quando a página é aberta direto pelo explorador de arquivos (`file://`).
+
+**Pré-requisitos**
+
+- Um navegador atualizado (Chrome, Edge ou Firefox).
+- Conexão com a internet (React, MapLibre e as fontes são carregados por CDN).
+- Uma das opções de servidor abaixo.
+
+**Opção 1 — VS Code + Live Server (recomendada)**
+
+1. Clone o repositório: `git clone https://github.com/Brennohz/HemoAtlas.git`
+2. Abra a pasta `HemoAtlas` no VS Code.
+3. Instale a extensão **Live Server** (Ritwick Dey).
+4. Abra `Projeto/index.html` e clique em **Go Live** no canto inferior direito.
+5. O navegador abre a página inicial (ex.: `http://127.0.0.1:5500/Projeto/index.html`).
+
+**Opção 2 — Python (já vem instalado no macOS e na maioria das distribuições Linux)**
+
+```bash
+git clone https://github.com/Brennohz/HemoAtlas.git
+cd HemoAtlas/Projeto
+python -m http.server 8000
+```
+
+Depois acesse `http://localhost:8000` no navegador.
+
+**Roteiro rápido para testar o fluxo principal**
+
+1. Na página inicial, busque “Salvador, BA” e clique em **Buscar unidades**.
+2. Clique no tipo **O-** para ver só as unidades de redes com falta desse tipo e abra **Ver detalhes**.
+3. Clique em **Ver no mapa** e teste o botão **Perto de mim** (o navegador vai pedir permissão de localização).
+4. Abra uma unidade e clique em **Registrar doação aqui**. O site pede login: use **Criar conta** (nome, e-mail e senha com 6 caracteres ou mais).
+5. Preencha o perfil, adicione uma doação e volte ao **Início** para ver o lembrete de retorno.
+6. Use o menu com o seu nome para **Sair** e entre de novo com o mesmo e-mail e senha.
+
+> As contas criadas ficam só no navegador em que foram criadas. Para começar do zero, use a opção **Excluir conta** na Área do doador ou limpe os dados do site no navegador.
+
+<a id="estrutura"></a>
+## Estrutura do projeto
+
+```
+HemoAtlas/
+├── README.md
+├── Identidade Visual/        # marca, paleta e tipografia
+├── Logos/                    # logo em SVG
+├── docs/
+│   ├── prints/               # capturas de tela do protótipo
+│   └── video/                # vídeo de demonstração
+└── Projeto/                  # o site
+    ├── index.html            # Início
+    ├── mapa.html             # Mapa interativo
+    ├── unidades.html         # Lista de unidades com filtros
+    ├── unidade.html          # Detalhe da unidade (?id=<código CNES>)
+    ├── doador.html           # Área do doador (só depois do login)
+    ├── login.html            # Entrar e criar conta
+    ├── quem_somos.html       # Quem somos
+    ├── module.js             # script único: componentes React de todas as páginas
+    ├── style.css             # folha de estilo única
+    └── dados/                # unidades.json, estoques.json, estados.json, estados.geojson (ver Dados usados no protótipo)
+```
+
+Cada página HTML carrega o mesmo `module.js` e o mesmo `style.css`. O atributo `data-pagina` no `<body>` diz qual tela o script deve montar. O `module.js` está dividido em seções comentadas (utilidades, contas e dados; Início; Unidades; Detalhe; Área do doador; Mapa; Login; Quem somos; inicialização). O logo e os marcadores do mapa são desenhados no próprio código (SVG e canvas), sem arquivos de imagem.
+
+<a id="prints"></a>
+## Prints do protótipo
+
+> Os prints e o vídeo foram feitos antes da última rodada de ajustes visuais (mapa sempre inclinado, pingo branco e novo painel de estoques) e serão atualizados.
+
+| Início | Mapa |
+|---|---|
+| ![Página inicial](docs/prints/01-inicio.png) | ![Mapa do Brasil](docs/prints/02-mapa.png) |
+
+| Mapa — estado selecionado | Mapa — resumo da unidade |
+|---|---|
+| ![Mapa com a Bahia selecionada](docs/prints/03-mapa-estado.png) | ![Popup da unidade no mapa](docs/prints/04-mapa-unidade.png) |
+
+| Mapa — perto de mim | Unidades |
+|---|---|
+| ![Unidades mais próximas](docs/prints/13-mapa-perto-de-mim.png) | ![Lista de unidades](docs/prints/05-unidades.png) |
+
+| Filtro por tipo sanguíneo em falta | Detalhe — rede com estoque publicado |
+|---|---|
+| ![Filtro O-](docs/prints/06-unidades-filtro-tipo.png) | ![Detalhe da unidade](docs/prints/07-detalhe-unidade.png) |
+
+| Detalhe — estoque não informado | Criar conta |
+|---|---|
+| ![Detalhe sem estoque](docs/prints/08-detalhe-estoque-nao-informado.png) | ![Tela de login](docs/prints/14-login-criar-conta.png) |
+
+| Área do doador | Início com login e lembrete |
+|---|---|
+| ![Área do doador](docs/prints/09-area-do-doador.png) | ![Lembrete na página inicial](docs/prints/10-inicio-com-lembrete.png) |
+
+| Quem somos | Mapa e lista no celular |
+|---|---|
+| ![Quem somos](docs/prints/11-quem-somos.png) | ![Mapa no celular](docs/prints/15-celular-mapa.png) ![Unidades no celular](docs/prints/12-celular-unidades.png) |
+
+<a id="video"></a>
+## Vídeo de demonstração
+
+[▶ Assistir ao vídeo de demonstração](docs/video/demo-hemoatlas.mp4) — mostra o fluxo principal completo: busca na página inicial, filtros da lista, detalhe da unidade, mapa (estado, lista lateral e “Perto de mim”), criação de conta, registro de doação, lembrete de retorno, sair e entrar de novo, e a página Quem somos.
+
 <a id="fontes"></a>
 ## Fontes de dados
 
@@ -81,6 +237,30 @@ As informações serão obtidas em bases públicas e nos sites oficiais das inst
 
 O catálogo será ampliado com outras fontes oficiais. Cada informação de estoque terá sua fonte e a data disponível de atualização. Indicadores de uma rede serão identificados como dados da rede, sem atribuí-los individualmente a cada unidade. Quando não houver divulgação, o site mostrará **“estoque não informado”**.
 
+<a id="dados"></a>
+### Dados usados no protótipo
+
+Os arquivos ficam em `Projeto/dados/` e são lidos pelo site como JSON e GeoJSON estáticos.
+
+**Malha estadual**
+
+- `estados.geojson`: malha oficial das UFs do IBGE, em GeoJSON simplificado, obtida pela [API de Malhas](https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application%2Fvnd.geo%2Bjson&qualidade=minima&intrarregiao=UF) em 16/11/2026.
+- `estados.json`: liga o código da malha à sigla, ao nome e à região de cada UF.
+
+**Estabelecimentos**
+
+- `unidades.json` foi gerado do arquivo público [CNES Estabelecimentos](https://dadosabertos.saude.gov.br/dataset/cnes-cadastro-nacional-de-estabelecimentos-de-saude) do Ministério da Saúde, na carga atualizada em 14/11/2026.
+- Foram selecionados os cadastros de tipo 69 (Centro de Atenção Hemoterápica e/ou Hematológica) com coordenadas válidas: 745 registros nos 27 estados. A Fundação Pró-Sangue (CNES 2088789, tipo 39) foi incluída a partir da lista do Ministério da Saúde. Total: 746 cadastros.
+- Cada registro mantém código CNES, nome, endereço, município do IBGE, telefone, coordenadas e origem.
+- A classificação do CNES não confirma, por si só, que o local recebe doadores. Agências transfusionais ficam separadas no campo `category` e são ocultadas do mapa por padrão. O campo `collectionConfirmed` só é verdadeiro quando há confirmação complementar; nos demais casos o site mostra um aviso para confirmar a coleta no canal oficial.
+
+**Estoques**
+
+- `estoques.json` é um retrato das publicações da Fundação Pró-Sangue e da Hemoba consultadas em 16/11/2026. Os dados são estáticos e não se atualizam sozinhos; a tela mostra a data e a hora publicadas pela instituição.
+- O campo `escopo: rede` indica que a informação vale para a rede inteira, não para cada unidade do mapa.
+- `pontoMapaId` liga cada rede ao seu hemocentro de referência, onde aparece o pingo branco: o Hemocentro Coordenador em Salvador (Hemoba) e o Hemocentro de São Paulo (Pró-Sangue).
+- A Hemominas publicava uma atualização de 24/09/2026 na consulta e não foi incluída por estar desatualizada. A página da HEMOSC não apresentou data legível para o estoque, então não foi convertida em situação atual.
+
 <a id="tecnologias"></a>
 ## Tecnologias e ferramentas
 
@@ -88,15 +268,15 @@ O catálogo será ampliado com outras fontes oficiais. Cada informação de esto
 
 | Tecnologia | Uso |
 |---|---|
-| HTML | Estrutura da página |
-| JavaScript | Filtros, navegação e tratamento dos dados |
-| React | Organização dos componentes e atualização da interface |
-| CSS | Estilos, identidade visual e adaptação a diferentes telas |
-| MapLibre GL JS | Mapa em perspectiva, marcadores e animações |
-| GeoJSON | Representação dos estados e pontos no mapa |
-| JSON | Organização dos dados das redes, unidades e estoques |
+| HTML | Estrutura das seis páginas do site |
+| JavaScript (ES Modules) | Filtros, busca, login, navegação, cálculo dos lembretes e distâncias, e tratamento dos dados |
+| React 18.3.1 (UMD, sem JSX) | Componentes e atualização da interface, com `React.createElement` |
+| CSS | Estilos, identidade visual e adaptação para celular, tablet e computador |
+| MapLibre GL JS 6.18.0 | Mapa em perspectiva, agrupamento de marcadores, popups e animações |
+| GeoJSON | Malha dos estados do IBGE e pontos das unidades no mapa |
+| JSON | Dados das unidades (CNES), estados e estoques das redes |
 
-A aplicação será executada localmente, sem back-end ou banco de dados compartilhado. O React será utilizado sem JSX. Os dados do doador permanecerão no navegador, sem autenticação de conta, e os lembretes serão exibidos dentro do site.
+A aplicação é executada localmente, sem back-end ou banco de dados compartilhado. O React é utilizado sem JSX. O login e os dados do doador ficam no navegador (`localStorage`), com a senha guardada como hash SHA-256 pela Web Crypto API do próprio navegador, e os lembretes são exibidos dentro do site.
 
 ### Ferramentas
 
