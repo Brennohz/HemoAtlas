@@ -343,7 +343,7 @@ function SiteFooter() {
         h(LogoIcon, { size: 30 }),
         h("div", null, h("strong", null, "HemoAtlas"), h("span", null, "Encontre onde doar. Entenda onde faz falta."))),
       h("p", null, "Projeto acadêmico · FMU Tech Inovação 2026.2 · ODS 3. Dados do CNES/DATASUS, IBGE e publicações oficiais das hemorredes. ",
-        h("a", { href: "./dados/README.md" }, "Sobre os dados"))
+        h("a", { href: "https://github.com/Brennohz/HemoAtlas#dados", target: "_blank", rel: "noreferrer" }, "Sobre os dados"))
     )
   );
 }
@@ -669,18 +669,27 @@ function UnitDetail({ unit, stock, donorType }) {
   );
 }
 
+// Mesmo visual do card de estoque do mapa (pingos com nível animado), em tamanho maior.
 function StockPanel({ stock, donorType }) {
+  const [ref, visible] = useInView();
   const mine = donorType && stock.tipos[donorType];
-  return h(React.Fragment, null,
-    h("div", { className: "stock-head" }, h("h3", null, stock.nome), h("span", { className: "scope-tag" }, "Estoque da rede")),
+  const statusOf = type => (STOCK_LEVELS[stock.tipos[type]] ? stock.tipos[type] : "nao-informado");
+  const counts = STOCK_ORDER.reduce((acc, status) => ({ ...acc, [status]: BLOOD_TYPES.filter(type => statusOf(type) === status).length }), {});
+  const summary = counts.critico ? `${counts.critico} de 8 tipos em nível crítico` : counts.baixo ? `${counts.baixo} de 8 tipos em nível baixo` : "Nenhum tipo em nível crítico";
+  return h("section", { ref, className: `popup-stock detail-stock${visible ? " is-visible" : ""}`, "aria-label": `Estoque da rede ${stock.nome}` },
+    h("div", { className: "popup-stock-head" },
+      h("div", null, h("strong", null, "Estoque da rede"), h("span", null, stock.nome)),
+      h("em", null, daysAgo(stock.atualizadoEm))),
+    h("div", { className: "sd-bar", role: "img", "aria-label": `${counts.critico} críticos, ${counts.baixo} baixos, ${counts.estavel} estáveis de 8 tipos` },
+      STOCK_ORDER.filter(status => counts[status] > 0).map(status => h("span", { key: status, className: `sd-bar-part ${status}`, style: { "--share": counts[status] / 8 } }))),
+    h("p", { className: `sd-summary${counts.critico ? " alert" : ""}` }, summary),
     mine && h("p", { className: `my-type ${mine}` }, `Seu tipo (${donorType}): ${statusName(mine)}`),
-    h("div", { className: "stock-grid detail" }, BLOOD_TYPES.map(type => {
-      const status = stock.tipos[type] || "nao-informado";
-      return h("div", { className: `stock-item ${status}`, key: type }, h("b", null, type), h("span", null, statusName(stock.tipos[type])));
-    })),
-    h("p", { className: "meta-label" }, "Fonte"),
-    h("p", null, h("a", { href: stock.fonte, target: "_blank", rel: "noreferrer" }, `${stock.nome} ↗`)),
-    h("p", { className: "muted-small" }, `Atualização: ${formatDateTime(stock.atualizadoEm)}`)
+    h("div", { className: "sd-drops" }, BLOOD_TYPES.map((type, index) => h(BloodDrop, {
+      key: type, type, status: statusOf(type), delay: 120 + index * 60, highlighted: donorType === type, clipId: `detail-drop-${stock.id}-${index}`
+    }))),
+    h("div", { className: "sd-legend popup-stock-legend" }, ["critico", "baixo", "estavel"].map(status =>
+      h("span", { key: status, className: `sd-legend-item ${status}` }, h("i", { "aria-hidden": "true" }), statusName(status)))),
+    h("small", null, "Fonte: ", h("a", { href: stock.fonte, target: "_blank", rel: "noreferrer" }, `${stock.nome} ↗`), ` · Atualizado em ${formatDateTime(stock.atualizadoEm)}. A situação é da rede inteira, não desta unidade.`)
   );
 }
 

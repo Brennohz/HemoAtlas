@@ -20,6 +20,7 @@ Plataforma web para encontrar locais de doação de sangue, consultar horários 
 - [Prints do protótipo](#prints)
 - [Vídeo de demonstração](#video)
 - [Fontes de dados](#fontes)
+  - [Dados usados no protótipo](#dados)
 - [Tecnologias e ferramentas](#tecnologias)
 - [Identidade visual](#identidade)
 - [Equipe](#equipe)
@@ -108,11 +109,13 @@ O protótipo roda no navegador e o **fluxo principal é navegável de ponta a po
 | Checkpoint 1 (proposta) | Checkpoint 2 (protótipo) |
 |---|---|
 | Ideia, problema, público e identidade visual definidos | Identidade visual aplicada em todas as telas (paleta, Manrope e Inter, logo) |
-| Telas planejadas no Figma (Início, Mapa, Unidades, Quem somos e Detalhe) | As cinco telas implementadas em HTML, CSS e React, mais a Área do doador |
+| Telas planejadas no Figma (Início, Mapa, Unidades, Quem somos e Detalhe — [ver telas](./Identidade%20Visual/HemoAtlas%20%E2%80%94%20Layout%20do%20projeto/)) | As cinco telas implementadas em HTML, CSS e React, mais a Área do doador |
 | Fontes de dados listadas | Dados reais baixados e tratados: 746 unidades do CNES, malha dos 27 estados do IBGE e estoques da Pró-Sangue e da Hemoba ([detalhes](#dados)) |
 | Mapa previsto | Mapa em perspectiva funcionando (sempre inclinado), com seleção de estado, marcadores, popups e painel de estoques animado |
 | Área do doador prevista | Login, perfil, histórico e lembrete de retorno funcionando, com dados apenas no navegador e senha guardada como hash (LGPD) |
 | — | Cuidado com a confiabilidade: cada estoque mostra fonte e data; dado da rede não é atribuído a cada posto; cadastros do CNES sem confirmação de coleta exibem aviso |
+
+**Retorno do Professor Mentor:** _[preencher: o que o mentor apontou no Checkpoint 1 e o que foi ajustado no protótipo por causa disso]_
 
 **Limitações conhecidas** (próximos passos): os estoques são um retrato estático de 16/11/2026 e não se atualizam sozinhos; o CNES não informa horários de coleta; apenas duas redes têm estoque por tipo sanguíneo publicado em formato legível.
 
@@ -162,11 +165,11 @@ Depois acesse `http://localhost:8000` no navegador.
 ```
 HemoAtlas/
 ├── README.md
-├── Identidade Visual/        # marca, paleta e tipografia
+├── Identidade Visual/        # marca, paleta, tipografia e telas do Figma (HemoAtlas — Layout do projeto/)
 ├── Logos/                    # logo em SVG
-├── docs/
+├── Documentação/
 │   ├── prints/               # capturas de tela do protótipo
-│   └── video/                # vídeo de demonstração
+│   └── video/                # vídeo de demonstração (demo-hemoatlas.mp4)
 └── Projeto/                  # o site
     ├── index.html            # Início
     ├── mapa.html             # Mapa interativo
@@ -182,22 +185,70 @@ HemoAtlas/
 
 Cada página HTML carrega o mesmo `module.js` e o mesmo `style.css`. O atributo `data-pagina` no `<body>` diz qual tela o script deve montar. O `module.js` está dividido em seções comentadas (utilidades, contas e dados; Início; Unidades; Detalhe; Área do doador; Mapa; Login; Quem somos; inicialização). O logo e os marcadores do mapa são desenhados no próprio código (SVG e canvas), sem arquivos de imagem.
 
+<a id="prints"></a>
+## Prints do protótipo
+
+Capturas do protótipo rodando localmente, na ordem do fluxo principal. Os arquivos ficam em [`Documentação/prints/`](./Documenta%C3%A7%C3%A3o/prints/).
+
+| Início | Início — onde faz falta agora |
+|---|---|
+| ![Página inicial com busca e lembrete](Documenta%C3%A7%C3%A3o/prints/01-inicio.png) | ![Tipos sanguíneos em falta nas redes](Documenta%C3%A7%C3%A3o/prints/02-inicio-onde-faz-falta.png) |
+
+| Mapa do Brasil | Mapa — estado e card com estoque |
+|---|---|
+| ![Mapa do Brasil inclinado com marcadores](Documenta%C3%A7%C3%A3o/prints/03-mapa-brasil.png) | ![São Paulo selecionado com o card de estoque da Pró-Sangue](Documenta%C3%A7%C3%A3o/prints/04-mapa-sp-card-estoque.png) |
+
+| Mapa — painel de estoques | Unidades — lista |
+|---|---|
+| ![Painel animado de estoques por rede](Documenta%C3%A7%C3%A3o/prints/05-mapa-painel-estoques.png) | ![Lista de unidades com filtros](Documenta%C3%A7%C3%A3o/prints/06-unidades-lista.png) |
+
+| Unidades — busca | Unidades — mais resultados |
+|---|---|
+| ![Busca por Fundação Hemoba](Documenta%C3%A7%C3%A3o/prints/07-unidades-busca-hemoba.png) | ![Unidades com estoque não informado e botão Mostrar mais](Documenta%C3%A7%C3%A3o/prints/08-unidades-mostrar-mais.png) |
+
+| Login — entrar | Login — criar conta |
+|---|---|
+| ![Tela de login](Documenta%C3%A7%C3%A3o/prints/09-login-entrar.png) | ![Tela de criação de conta](Documenta%C3%A7%C3%A3o/prints/10-login-criar-conta.png) |
+
+| Área do doador — lembrete | Área do doador — histórico |
+|---|---|
+| ![Lembrete de retorno e necessidade do tipo sanguíneo](Documenta%C3%A7%C3%A3o/prints/11-area-doador-lembrete.png) | ![Perfil, registro e histórico de doações](Documenta%C3%A7%C3%A3o/prints/12-area-doador-historico.png) |
+
+| Início com login | Quem somos |
+|---|---|
+| ![Página inicial com menu do usuário logado](Documenta%C3%A7%C3%A3o/prints/13-inicio-logado-menu.png) | ![Página Quem somos](Documenta%C3%A7%C3%A3o/prints/14-quem-somos.png) |
+
+| Quem somos — ODS 3 | Quem somos — dados oficiais |
+|---|---|
+| ![Problema, solução e ODS 3](Documenta%C3%A7%C3%A3o/prints/15-quem-somos-ods3.png) | ![Compromisso com dados oficiais](Documenta%C3%A7%C3%A3o/prints/16-quem-somos-dados-oficiais.png) |
+
+| Quem somos — equipe |
+|---|
+| ![Equipe HemoAtlas](Documenta%C3%A7%C3%A3o/prints/17-quem-somos-equipe.png) |
+
+<a id="video"></a>
+## Vídeo de demonstração
+
+> **Pendente:** o vídeo será adicionado em [`Documentação/video/demo-hemoatlas.mp4`](./Documenta%C3%A7%C3%A3o/video/demo-hemoatlas.mp4).
+
+O vídeo vai mostrar o fluxo principal: busca na página inicial, filtros da lista de unidades, detalhe da unidade, mapa (estado, card com estoque, painel de estoques e “Perto de mim”), criação de conta, registro de doação, lembrete de retorno, sair e entrar de novo, e a página Quem somos.
+
 <a id="fontes"></a>
 ## Fontes de dados
 
-As informações serão obtidas em bases públicas e nos sites oficiais das instituições.
+As informações vêm de bases públicas e dos sites oficiais das instituições. A coluna **Uso no protótipo** indica o que entrou nesta versão.
 
-| Fonte | Informações utilizadas |
-|---|---|
-| [CNES / DATASUS — consulta de estabelecimentos](https://cnes.datasus.gov.br/pages/estabelecimentos/consulta.jsp) | Nome, código CNES, endereço, município, estado e coordenadas da unidade, quando disponíveis |
-| [Ministério da Saúde](https://www.gov.br/saude/pt-br/composicao/saes/doacao-de-sangue/arquivos/lista-de-hemocentros.pdf/view) | Lista nacional de hemocentros para complementar o levantamento |
-| [IBGE](https://servicodados.ibge.gov.br/api/docs/malhas?versao=3) | Contornos do Brasil e dos estados para o mapa |
-| [Hemominas](https://hemominas.mg.gov.br/) | Situação do estoque da rede por tipo sanguíneo e data de atualização |
-| [HEMOSC](https://www.hemosc.org.br/index.php) | Níveis de estoque de concentrado de hemácias da hemorrede |
-| [Fundação Pró-Sangue](https://prosangue.sp.gov.br/reqestoque/posicao_estoque.php) | Painel de estoque da instituição |
-| [Hemoba](https://www.ba.gov.br/hemoba/onde-doar) | Unidades de coleta, endereços, contatos e horários |
+| Fonte | Informações utilizadas | Uso no protótipo |
+|---|---|---|
+| [CNES / DATASUS — consulta de estabelecimentos](https://cnes.datasus.gov.br/pages/estabelecimentos/consulta.jsp) | Nome, código CNES, endereço, município, estado e coordenadas da unidade, quando disponíveis | Usada: 746 unidades no mapa e na lista |
+| [Ministério da Saúde](https://www.gov.br/saude/pt-br/composicao/saes/doacao-de-sangue/arquivos/lista-de-hemocentros.pdf/view) | Lista nacional de hemocentros para complementar o levantamento | Usada: inclusão do Hemocentro de São Paulo (Pró-Sangue) |
+| [IBGE](https://servicodados.ibge.gov.br/api/docs/malhas?versao=3) | Contornos do Brasil e dos estados para o mapa | Usada: malha dos 27 estados |
+| [Fundação Pró-Sangue](https://prosangue.sp.gov.br/reqestoque/posicao_estoque.php) | Painel de estoque da instituição | Usada: estoque por tipo sanguíneo |
+| [Hemoba](https://www.ba.gov.br/hemoba/) | Estoque da rede por tipo sanguíneo, unidades de coleta, endereços e contatos | Usada: estoque por tipo sanguíneo |
+| [Hemominas](https://hemominas.mg.gov.br/) | Situação do estoque da rede por tipo sanguíneo e data de atualização | Não usada: a publicação consultada era de 24/09/2026, desatualizada |
+| [HEMOSC](https://www.hemosc.org.br/index.php) | Níveis de estoque de concentrado de hemácias da hemorrede | Não usada: a página não mostrava data legível do estoque |
 
-O catálogo será ampliado com outras fontes oficiais. Cada informação de estoque terá sua fonte e a data disponível de atualização. Indicadores de uma rede serão identificados como dados da rede, sem atribuí-los individualmente a cada unidade. Quando não houver divulgação, o site mostrará **“estoque não informado”**.
+Cada informação de estoque mostra sua fonte e a data de atualização publicada. Indicadores de uma rede aparecem como dados da rede, sem serem atribuídos a cada unidade. Quando não há divulgação, o site mostra **“estoque não informado”**. O catálogo pode ser ampliado com outras fontes oficiais nas próximas etapas.
 
 <a id="dados"></a>
 ### Dados usados no protótipo
@@ -254,6 +305,7 @@ A aplicação é executada localmente, sem back-end ou banco de dados compartilh
 Logo e Identidade visual localizados em:
 - [Identidade Visual](./Identidade%20Visual/)
 - [Logos](./Logos/)
+- [Telas do Figma — Layout do projeto](./Identidade%20Visual/HemoAtlas%20%E2%80%94%20Layout%20do%20projeto/) (Início, Mapa, Unidades, Quem somos e Detalhe da unidade), que serviram de base para as páginas do site
 
 ### Conceito
 
@@ -285,7 +337,7 @@ O nome **HemoAtlas** une a referência ao sangue à ideia de um atlas: um mapa q
 | Verde | `#166534` | Estoque adequado |
 | Cinza | `#64748B` | Informação indisponível |
 
-Os indicadores terão rótulos para que a informação não dependa apenas da cor.
+Os indicadores têm rótulos (Crítico, Baixo, Estável, Não informado) para que a informação não dependa apenas da cor.
 
 #### Neutros
 

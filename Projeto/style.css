@@ -1505,6 +1505,35 @@ a.header-action {
   background: #dcfce7;
   color: var(--adequado);
 }
+/* Estoque na página de detalhe: mesmo visual do card do mapa, em tamanho maior. */
+.detail-stock {
+  margin-top: 4px;
+  padding: 16px;
+}
+.detail-stock .popup-stock-head strong { font-size: 14px; }
+.detail-stock .popup-stock-head span { font-size: 12px; }
+.detail-stock .popup-stock-head em { font-size: 11px; }
+.detail-stock .sd-bar { height: 8px; }
+.detail-stock .sd-summary { font-size: 13px; }
+.detail-stock .sd-drops {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.detail-stock .sd-drop { padding: 10px 4px 8px; }
+.detail-stock .sd-drop-svg { width: 34px; height: 39px; }
+.detail-stock .sd-drop b { font-size: 14px; }
+.detail-stock .sd-drop span {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+.detail-stock .popup-stock-legend { font-size: 11px; }
+.detail-stock small { font-size: 11px; }
+.detail-stock .my-type { margin-top: 10px; font-size: 13px; }
 .detail-actions {
   display: flex;
   justify-content: space-between;
