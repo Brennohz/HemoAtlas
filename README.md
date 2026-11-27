@@ -182,44 +182,6 @@ HemoAtlas/
 
 Cada página HTML carrega o mesmo `module.js` e o mesmo `style.css`. O atributo `data-pagina` no `<body>` diz qual tela o script deve montar. O `module.js` está dividido em seções comentadas (utilidades, contas e dados; Início; Unidades; Detalhe; Área do doador; Mapa; Login; Quem somos; inicialização). O logo e os marcadores do mapa são desenhados no próprio código (SVG e canvas), sem arquivos de imagem.
 
-<a id="prints"></a>
-## Prints do protótipo
-
-> Os prints e o vídeo foram feitos antes da última rodada de ajustes visuais (mapa sempre inclinado, pingo branco e novo painel de estoques) e serão atualizados.
-
-| Início | Mapa |
-|---|---|
-| ![Página inicial](docs/prints/01-inicio.png) | ![Mapa do Brasil](docs/prints/02-mapa.png) |
-
-| Mapa — estado selecionado | Mapa — resumo da unidade |
-|---|---|
-| ![Mapa com a Bahia selecionada](docs/prints/03-mapa-estado.png) | ![Popup da unidade no mapa](docs/prints/04-mapa-unidade.png) |
-
-| Mapa — perto de mim | Unidades |
-|---|---|
-| ![Unidades mais próximas](docs/prints/13-mapa-perto-de-mim.png) | ![Lista de unidades](docs/prints/05-unidades.png) |
-
-| Filtro por tipo sanguíneo em falta | Detalhe — rede com estoque publicado |
-|---|---|
-| ![Filtro O-](docs/prints/06-unidades-filtro-tipo.png) | ![Detalhe da unidade](docs/prints/07-detalhe-unidade.png) |
-
-| Detalhe — estoque não informado | Criar conta |
-|---|---|
-| ![Detalhe sem estoque](docs/prints/08-detalhe-estoque-nao-informado.png) | ![Tela de login](docs/prints/14-login-criar-conta.png) |
-
-| Área do doador | Início com login e lembrete |
-|---|---|
-| ![Área do doador](docs/prints/09-area-do-doador.png) | ![Lembrete na página inicial](docs/prints/10-inicio-com-lembrete.png) |
-
-| Quem somos | Mapa e lista no celular |
-|---|---|
-| ![Quem somos](docs/prints/11-quem-somos.png) | ![Mapa no celular](docs/prints/15-celular-mapa.png) ![Unidades no celular](docs/prints/12-celular-unidades.png) |
-
-<a id="video"></a>
-## Vídeo de demonstração
-
-[▶ Assistir ao vídeo de demonstração](docs/video/demo-hemoatlas.mp4) — mostra o fluxo principal completo: busca na página inicial, filtros da lista, detalhe da unidade, mapa (estado, lista lateral e “Perto de mim”), criação de conta, registro de doação, lembrete de retorno, sair e entrar de novo, e a página Quem somos.
-
 <a id="fontes"></a>
 ## Fontes de dados
 
