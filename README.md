@@ -227,7 +227,7 @@ Capturas do protótipo rodando localmente, na ordem do fluxo principal. Os arqui
 <a id="video"></a>
 ## Vídeo de demonstração
 
-> **Pendente:** o vídeo será adicionado em [`Documentação/video/demo-hemoatlas.mp4`](./Documenta%C3%A7%C3%A3o/video/demo-hemoatlas.mp4).
+o vídeo esta adicionado em [`Documentação/video/demo-hemoatlas.mp4`](./Documenta%C3%A7%C3%A3o/video/demo-hemoatlas.mp4).
 
 O vídeo vai mostrar o fluxo principal: busca na página inicial, filtros da lista de unidades, detalhe da unidade, mapa (estado, card com estoque, painel de estoques e “Perto de mim”), criação de conta, registro de doação, lembrete de retorno, sair e entrar de novo, e a página Quem somos.
 
