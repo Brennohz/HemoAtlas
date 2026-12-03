@@ -73,6 +73,8 @@ Os locais também podem ser consultados em uma lista, com filtros por estado, ci
 <a id="checkpoint-2"></a>
 ## Checkpoint 2 — protótipo funcional
 
+o vídeo esta adicionado em [`Documentação/video/demo-hemoatlas.mp4`](./Documenta%C3%A7%C3%A3o/video/demo-hemoatlas.mp4). Clique em view raw para baixar.
+
 O protótipo roda no navegador e o **fluxo principal é navegável de ponta a ponta**, com dados reais e públicos (CNES/DATASUS, IBGE, Fundação Pró-Sangue e Hemoba) organizados em arquivos JSON e GeoJSON.
 
 **Fluxo principal**
